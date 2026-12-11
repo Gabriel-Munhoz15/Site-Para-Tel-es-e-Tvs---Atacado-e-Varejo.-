@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>tv2 horizontal (Matriz)</title>
+</head>
+<body>
+  <div class="video horizontal">
+    <video id="player" autoplay muted loop playsinline></video>
+  </div>
+
+  <button id="btnFullscreen" onclick="alternarTelaCheia()">⛶ Tela cheia</button>
+
+  <style>
+    #btnFullscreen {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 9999;
+      background: rgba(0,0,0,0.6);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    #btnFullscreen:hover { background: rgba(0,0,0,0.85); }
+  </style>
+
+  <script>
+    function pedirTelaCheia(el) {
+      if (el.requestFullscreen) return el.requestFullscreen();
+      if (el.webkitRequestFullscreen) return el.webkitRequestFullscreen();
+      if (el.webkitRequestFullScreen) return el.webkitRequestFullScreen();
+      if (el.mozRequestFullScreen) return el.mozRequestFullScreen();
+      if (el.msRequestFullscreen) return el.msRequestFullscreen();
+      return Promise.reject(new Error("Este navegador não suporta tela cheia via botão."));
+    }
+
+    function sairTelaCheia() {
+      if (document.exitFullscreen) return document.exitFullscreen();
+      if (document.webkitExitFullscreen) return document.webkitExitFullscreen();
+      if (document.webkitCancelFullScreen) return document.webkitCancelFullScreen();
+      if (document.mozCancelFullScreen) return document.mozCancelFullScreen();
+      if (document.msExitFullscreen) return document.msExitFullscreen();
+    }
+
+    function emTelaCheia() {
+      return !!(document.fullscreenElement || document.webkitFullscreenElement ||
+                document.webkitCurrentFullScreenElement || document.mozFullScreenElement ||
+                document.msFullscreenElement);
+    }
+
+    function alternarTelaCheia() {
+      const container = document.querySelector('.video');
+      const btn = document.getElementById('btnFullscreen');
+      if (!emTelaCheia()) {
+        pedirTelaCheia(container).catch((e) => {
+          btn.textContent = "Erro: " + e.message;
+        });
+      } else {
+        sairTelaCheia();
+      }
+    }
+
+    ["fullscreenchange", "webkitfullscreenchange", "mozfullscreenchange", "MSFullscreenChange"].forEach(evento => {
+      document.addEventListener(evento, () => {
+        const btn = document.getElementById('btnFullscreen');
+        btn.textContent = emTelaCheia() ? '⛶ Sair da tela cheia' : '⛶ Tela cheia';
+      });
+    });
+
+    async function carregarVideo() {
+      try {
+        const res = await fetch(`/api/manifest`);
+        const data = await res.json();
+        const url = data.tv2;
+        const player = document.getElementById("player");
+        if (url && player.src !== url) {
+          player.src = url;
+          player.play().catch(() => {});
+        }
+      } catch (e) {
+        console.log("Ainda sem vídeo configurado.");
+      }
+    }
+
+    carregarVideo();
+    setInterval(carregarVideo, 60000);
+  </script>
+</body>
+</html>

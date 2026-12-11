@@ -1,0 +1,27 @@
+{
+  "tv1": {
+    "internas": "/videos/tv1_internas.mp4?v=1788170639507",
+    "hortifruti": "/videos/tv1_hortifruti.mp4?v=1787692650853",
+    "fimDeSemana": "/videos/tv1_fimDeSemana.mp4?v=1788017714514"
+  },
+  "tv2": {
+    "internas": "/videos/tv2_internas.mp4?v=1788170699675",
+    "hortifruti": "/videos/tv2_hortifruti.mp4?v=1787692661078",
+    "fimDeSemana": "/videos/tv2_fimDeSemana.mp4?v=1788017724139"
+  },
+  "tv3": {
+    "internas": "",
+    "hortifruti": "",
+    "fimDeSemana": ""
+  },
+  "tv4": {
+    "internas": "",
+    "hortifruti": "",
+    "fimDeSemana": ""
+  },
+  "tv5": {
+    "internas": "",
+    "hortifruti": "",
+    "fimDeSemana": ""
+  }
+}
